@@ -7,203 +7,417 @@
 <meta name="description" content="ألما حلبي — معلّقة صوتية: إعلانات تجارية، وثائقيات، رد آلي IVR، وإلقاء شعري.">
 <meta property="og:title" content="ألما | معلّقة صوتية">
 <meta property="og:description" content="إعلانات · وثائقيات · IVR · إلقاء شعري">
-<meta property="og:image" content="poetry.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://alma-halaby.github.io/poetry.jpg">
+<meta name="theme-color" content="#120c0d">
+<link rel="stylesheet" href="fonts.css">
 <style>
-  :root{
-    --bg:#14100e; --bg2:#1d1714; --ink:#f4ece4; --muted:#b5a79b;
-    --rose:#e7a99a; --gold:#d9b47a; --line:rgba(244,236,228,.12);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+:root{
+  --bg:#120c0d; --bg2:#1b1214; --bg3:#241719; --ink:#f6eee6; --muted:#b9a79f;
+  --rose:#e8b4a0; --wine:#7a2234; --gold:#d8b27a; --line:rgba(246,238,230,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif{font-family:"Amiri",serif}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--rose);font-weight:700;font-size:15px;letter-spacing:.03em}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--rose);border-radius:2px}
+h2{font-family:"Amiri",serif;font-weight:700;font-size:clamp(34px,5vw,54px);line-height:1.25;margin-top:6px}
+h2 em{font-style:normal;color:var(--rose)}
+section{padding:96px 0;position:relative}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{animation:none!important}}
 
-  /* Hero */
-  header{position:relative;overflow:hidden;padding:56px 0 64px;border-bottom:1px solid var(--line)}
-  header::before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;border-radius:50%;
-    background:radial-gradient(circle,rgba(231,169,154,.22),transparent 65%);pointer-events:none}
-  nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px;position:relative}
-  .logo{font-family:"Amiri",serif;font-size:26px;color:var(--rose)}
-  .ig-small{font-size:14px;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:99px;transition:.2s}
-  .ig-small:hover{color:var(--ink);border-color:var(--rose)}
-  .hero{position:relative;display:grid;gap:18px;max-width:720px}
-  .eyebrow{color:var(--gold);letter-spacing:.04em;font-weight:500;font-size:15px}
-  h1{font-family:"Amiri",serif;font-size:clamp(44px,8vw,84px);line-height:1.15}
-  h1 span{color:var(--rose)}
-  .lead{color:var(--muted);font-size:clamp(17px,2.2vw,20px);max-width:560px}
-  .wave{display:flex;gap:4px;align-items:center;height:34px;margin:6px 0 4px}
-  .wave i{display:block;width:4px;border-radius:4px;background:linear-gradient(var(--rose),var(--gold));animation:w 1.3s ease-in-out infinite}
-  @keyframes w{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-  @media (prefers-reduced-motion:reduce){.wave i{animation:none}}
-  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:99px;font-weight:700;font-size:16px;transition:.2s}
-  .btn.primary{background:var(--rose);color:#1a1210}
-  .btn.primary:hover{background:#f0bcae}
-  .btn.ghost{border:1px solid var(--line)}
-  .btn.ghost:hover{border-color:var(--gold)}
-  .btn svg{width:18px;height:18px}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:99px;font-weight:700;font-size:16px;transition:.25s;border:0;cursor:pointer;font-family:inherit}
+.btn svg{width:18px;height:18px}
+.btn.primary{background:var(--rose);color:#2a0f15;box-shadow:0 10px 30px rgba(232,180,160,.25)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(232,180,160,.35)}
+.btn.ghost{border:1px solid rgba(246,238,230,.25);color:var(--ink);background:transparent}
+.btn.ghost:hover{border-color:var(--rose);color:var(--rose)}
 
-  /* Work */
-  section{padding:64px 0}
-  .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-  h2{font-family:"Amiri",serif;font-size:clamp(32px,4.5vw,44px)}
-  .filters{display:flex;gap:8px;flex-wrap:wrap}
-  .filters button{font:inherit;font-size:15px;color:var(--muted);background:transparent;border:1px solid var(--line);padding:7px 16px;border-radius:99px;cursor:pointer;transition:.2s}
-  .filters button:hover{color:var(--ink)}
-  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;align-items:start}
-  .card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s}
-  .card:hover{transform:translateY(-3px);border-color:rgba(231,169,154,.4)}
-  .card.wide{grid-column:1/-1}
-  .media{position:relative;aspect-ratio:9/16;background:#000;cursor:pointer}
-  .card.wide .media{aspect-ratio:16/9}
-  .media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .media video{object-fit:contain;background:#000}
-  .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));border:0;cursor:pointer}
-  .play span{width:64px;height:64px;border-radius:50%;background:rgba(244,236,228,.92);display:grid;place-items:center;transition:.2s;box-shadow:0 8px 30px rgba(0,0,0,.4)}
-  .play:hover span{transform:scale(1.08);background:var(--rose)}
-  .play svg{width:22px;height:22px;margin-right:-3px;fill:#1a1210}
-  .meta{padding:14px 16px 16px}
-  .tag{font-size:13px;color:var(--gold);font-weight:500}
-  .meta h3{font-size:18px;font-weight:700;margin-top:2px}
-  .meta p{font-size:14px;color:var(--muted)}
-  .hidden{display:none}
+/* Nav */
+nav{position:fixed;top:0;inset-inline:0;z-index:50;transition:.3s}
+nav.scrolled{background:rgba(18,12,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:"Aref Ruqaa",serif;font-size:34px;color:var(--rose);line-height:1}
+.links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+@media (max-width:760px){.links{display:none}}
 
-  /* Services */
-  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .svc{border:1px solid var(--line);border-radius:16px;padding:22px}
-  .svc b{display:block;font-size:19px;margin-bottom:4px}
-  .svc span{color:var(--muted);font-size:15px}
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:900px;height:900px;left:-300px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(122,34,52,.45),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;width:600px;height:600px;right:-200px;bottom:-250px;border-radius:50%;background:radial-gradient(circle,rgba(232,180,160,.14),transparent 65%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center;position:relative;z-index:1}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:50px}.portrait{order:-1}}
+.hero h1{font-family:"Amiri",serif;font-weight:700;font-size:clamp(50px,8vw,98px);line-height:1.2;margin:34px 0 22px}
+.hero h1 .accent{color:var(--rose);position:relative;display:inline-block}
+.hero h1 .accent svg{position:absolute;right:0;bottom:-6px;width:100%;height:20px}
+.hero p.lead{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:540px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px;padding-top:28px;border-top:1px solid var(--line)}
+.stat b{display:block;font-size:34px;font-weight:800;color:var(--ink);line-height:1.1;font-family:"Tajawal"}
+.stat b span{color:var(--rose)}
+.stat small{color:var(--muted);font-size:14px}
 
-  /* Contact */
-  .contact{text-align:center;border-top:1px solid var(--line)}
-  .contact h2{margin-bottom:10px}
-  .contact p{color:var(--muted);margin-bottom:26px}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 40px}
+.portrait{position:relative;justify-self:center;width:min(390px,82vw)}
+.arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;border:1px solid rgba(232,180,160,.35);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:saturate(1.05) contrast(1.03)}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(18,12,13,.6))}
+.arch-outline{position:absolute;inset:-16px -16px auto -16px;aspect-ratio:3/4;border-radius:999px 999px 34px 34px;border:1px dashed rgba(232,180,160,.35);pointer-events:none}
+.badge{position:absolute;width:132px;height:132px;left:-46px;top:38%;border-radius:50%;background:var(--wine);display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
+.badge svg.mic{width:38px;height:38px;fill:none;stroke:var(--rose);stroke-width:1.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+.onair{position:absolute;right:-14px;bottom:44px;background:var(--ink);color:#2a0f15;border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.onair i{width:10px;height:10px;border-radius:50%;background:#d6324f;box-shadow:0 0 0 0 rgba(214,50,79,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(214,50,79,0)}100%{box-shadow:0 0 0 0 rgba(214,50,79,0)}}
+.wave{display:flex;gap:4px;align-items:center;height:44px;margin-top:28px}
+.wave i{display:block;width:4px;border-radius:4px;background:linear-gradient(var(--rose),var(--wine));animation:w 1.2s ease-in-out infinite}
+@keyframes w{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+
+/* Marquee */
+.marquee{contain:paint;border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:20px 0}
+.track{display:flex;gap:46px;width:max-content;animation:mq 30s linear infinite;font-family:"Amiri",serif;font-size:30px;white-space:nowrap}
+.track span{display:flex;align-items:center;gap:46px}
+.track span::after{content:"✦";color:var(--rose);font-size:18px}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* Featured */
+.featured{display:grid;grid-template-columns:1fr 1.5fr;gap:50px;align-items:center}
+@media (max-width:900px){.featured{grid-template-columns:1fr}}
+.featured p{color:var(--muted);font-size:18px;margin-top:14px}
+.fcard{position:relative;border-radius:26px;overflow:hidden;cursor:pointer;box-shadow:0 30px 80px rgba(0,0,0,.5);aspect-ratio:16/9}
+.fcard img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.fcard:hover img{transform:scale(1.04)}
+
+.playbtn{position:absolute;left:28px;bottom:28px;width:74px;height:74px;border-radius:50%;background:var(--rose);display:grid;place-items:center;border:0;cursor:pointer;transition:.3s;box-shadow:0 0 0 10px rgba(232,180,160,.18)}
+.playbtn svg{width:24px;height:24px;fill:#2a0f15;margin-right:-4px}
+.fcard:hover .playbtn,.card:hover .playbtn{transform:scale(1.1);box-shadow:0 0 0 16px rgba(232,180,160,.14)}
+
+/* Works */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:15px;color:var(--muted);background:transparent;border:1px solid var(--line);padding:8px 18px;border-radius:99px;cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--ink);border-color:rgba(246,238,230,.3)}
+.filters button[aria-pressed="true"]{background:var(--rose);color:#2a0f15;border-color:var(--rose);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+.card{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;cursor:pointer;background:var(--bg2);transition:transform .4s}
+.card:nth-child(even){transform:translateY(34px)}
+.card.hidden{display:none}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover img{transform:scale(1.05)}
+.card .playbtn{width:56px;height:56px;left:18px;bottom:auto;top:18px;opacity:0;transform:scale(.8)}
+.card:hover .playbtn{opacity:1;transform:scale(1)}
+.card .playbtn svg{width:18px;height:18px}
+@media (hover:none){.card .playbtn{opacity:1;transform:none}}
+@media (max-width:520px){.card:nth-child(even){transform:translateY(20px)}.card .playbtn{width:44px;height:44px;top:12px;left:12px}}
+
+/* Palette */
+.tones{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px}
+@media (max-width:1000px){.tones{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.tones{grid-template-columns:1fr}}
+.tone{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:26px 22px 22px;overflow:hidden;transition:.35s;cursor:pointer;text-align:right;font:inherit;color:inherit}
+.tone:hover{border-color:rgba(232,180,160,.5);transform:translateY(-6px);background:var(--bg3)}
+.tone .dot{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
+.tone .dot svg{width:24px;height:24px;stroke:#2a0f15;fill:none;stroke-width:2}
+.tone b{display:block;font-size:20px;margin-bottom:4px}
+.tone span{color:var(--muted);font-size:14.5px;display:block;min-height:48px}
+.tone .listen{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:700;color:var(--rose)}
+.tone .bars{position:absolute;left:18px;top:26px;display:flex;gap:3px;align-items:center;height:30px;opacity:.5}
+.tone .bars i{width:3px;border-radius:3px;background:currentColor}
+.tone:hover .bars i{animation:w 1s ease-in-out infinite}
+
+/* About */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+.about-img{position:relative}
+.about-img img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about-img::before{content:"";position:absolute;inset:24px -24px -24px 24px;border-radius:28px;background:var(--wine);z-index:-1}
+.about .quote{font-family:"Amiri",serif;font-size:clamp(24px,3vw,32px);line-height:1.6;margin:22px 0;color:var(--ink)}
+.quote::before{content:"”";font-size:90px;line-height:0;color:var(--rose);vertical-align:-36px;margin-left:8px}
+.about p{color:var(--muted);font-size:17px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pills span{border:1px solid var(--line);background:var(--bg2);padding:7px 16px;border-radius:99px;font-size:14.5px}
+
+/* Services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+@media (max-width:900px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.svc-grid{grid-template-columns:1fr}}
+.svc{position:relative;padding:30px 28px;border-radius:22px;background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--line);overflow:hidden;transition:.3s}
+.svc:hover{border-color:rgba(232,180,160,.4)}
+.svc .n{position:absolute;left:22px;top:14px;font-family:"Amiri",serif;font-size:64px;color:rgba(232,180,160,.1);line-height:1}
+.svc .ic{width:52px;height:52px;border-radius:16px;background:rgba(232,180,160,.12);display:grid;place-items:center;margin-bottom:18px}
+.svc .ic svg{width:26px;height:26px;stroke:var(--rose);fill:none;stroke-width:1.8}
+.svc b{font-size:21px;display:block;margin-bottom:6px}
+.svc span{color:var(--muted);font-size:15px}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px;position:relative}
+.steps::before{content:"";position:absolute;top:30px;right:8%;left:8%;height:2px;background:repeating-linear-gradient(90deg,var(--rose) 0 8px,transparent 8px 16px);opacity:.4}
+@media (max-width:800px){.steps{grid-template-columns:1fr 1fr}.steps::before{display:none}}
+.step{text-align:center;position:relative}
+.step .num{width:62px;height:62px;margin:0 auto 18px;border-radius:50%;background:var(--bg);border:2px solid var(--rose);display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--rose)}
+.step b{display:block;font-size:19px}
+.step span{color:var(--muted);font-size:15px}
+
+/* CTA */
+.contact{padding:110px 0}
+.cta-box{position:relative;border-radius:36px;overflow:hidden;padding:70px 50px;text-align:center;background:radial-gradient(circle at 80% 0%,rgba(232,180,160,.25),transparent 50%),linear-gradient(135deg,#5b1828,#2a0f15 70%)}
+.cta-box h2{font-size:clamp(38px,6vw,68px)}
+.cta-box h2{line-height:1.45}
+.cta-box p{color:#e9d6cd;max-width:520px;margin:26px auto 30px;font-size:18px}
+.cta-box .big-wave{position:absolute;inset:auto 0 0 0;height:120px;display:flex;align-items:flex-end;gap:6px;justify-content:center;opacity:.18;pointer-events:none}
+.cta-box .big-wave i{width:6px;border-radius:6px 6px 0 0;background:var(--rose)}
+.handle{display:inline-flex;align-items:center;gap:14px;margin-top:22px;color:#e9d6cd;font-size:15px}
+.handle img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--rose)}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer .logo{font-size:28px}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(10,6,7,.9);backdrop-filter:blur(10px);display:none;place-items:center;padding:24px}
+.modal.open{display:grid;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.modal video{max-width:min(960px,100%);max-height:84vh;border-radius:20px;background:#000;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.modal .x{position:absolute;top:22px;left:22px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(246,238,230,.3);background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
+.modal .x:hover{background:var(--rose);color:#2a0f15}
+.modal .cap{position:absolute;bottom:20px;inset-inline:0;text-align:center;color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
 
-<header>
+<nav id="nav"><div class="wrap">
+  <a href="#" class="logo">ألما</a>
+  <div class="links"><a href="#work">أعمالي</a><a href="#tones">ألوان صوتي</a><a href="#about">عنّي</a><a href="#services">الخدمات</a><a href="#contact">تواصل</a></div>
+  <a class="btn ghost" style="padding:9px 18px;font-size:14px" href="https://www.instagram.com/alma.halaby.vo/" target="_blank" rel="noopener">@alma.halaby.vo</a>
+</div></nav>
+
+<header class="hero">
   <div class="wrap">
-    <nav>
-      <div class="logo">ألما</div>
-      <a class="ig-small" href="https://www.instagram.com/alma.halaby.vo/" target="_blank" rel="noopener">@alma.halaby.vo</a>
-    </nav>
-    <div class="hero">
+    <div>
       <div class="eyebrow">معلّقة صوتية · Voice Over Artist</div>
-      <h1>صوتٌ يحكي <span>قصّتك</span></h1>
-      <div class="wave" aria-hidden="true" id="wave"></div>
-      <p class="lead">تعليق صوتي باللغة العربية للإعلانات التجارية، الأفلام الوثائقية، أنظمة الرد الآلي، والإلقاء الشعري — بأداء دافئ يصل إلى القلب.</p>
+      <h1>صوت يحكي<br><span class="accent">قصّتك<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 14 Q50 2 100 12 T198 8" stroke="#7a2234" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">تعليق صوتي باللغة العربية للإعلانات التجارية، الأفلام الوثائقية، أنظمة الرد الآلي، والإلقاء الشعري — بأداء دافئ يصل إلى القلب ويبقى في الذاكرة.</p>
       <div class="cta">
-        <a class="btn primary" href="#work">استمع إلى أعمالي</a>
-        <a class="btn ghost" href="https://www.instagram.com/alma.halaby.vo/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          إنستغرام
-        </a>
+        <a class="btn primary" href="#work"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>استمع إلى أعمالي</a>
+        <a class="btn ghost" href="https://ig.me/m/alma.halaby.vo" target="_blank" rel="noopener">احجز صوتك</a>
       </div>
+      <div class="wave" id="heroWave" aria-hidden="true"></div>
+      <div class="stats">
+        <div class="stat"><b dir="ltr">158K<span>+</span></b><small>مشاهدة على إنستغرام خلال شهر</small></div>
+        <div class="stat"><b dir="ltr">95K<span>+</span></b><small>حساب وصلهم صوتها</small></div>
+        <div class="stat"><b>4</b><small>ألوان أداء مختلفة</small></div>
+      </div>
+    </div>
+    <div class="portrait reveal">
+      <div class="arch-outline"></div>
+      <div class="arch"><img src="hero.jpg" alt="ألما"></div>
+      <div class="badge">
+        <svg class="ring" viewBox="0 0 132 132" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><path id="ringPath" d="M66,18 a48,48 0 1,1 -0.1,0"/></defs><text fill="#e8b4a0" font-size="12" font-family="Tajawal, sans-serif" font-weight="700" letter-spacing="3" direction="ltr"><textPath xlink:href="#ringPath" href="#ringPath">VOICE OVER ✦ ALMA HALABY ✦ VOICE OVER ✦</textPath></text></svg>
+        <svg class="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg>
+      </div>
+      <div class="onair"><i></i>على الهواء</div>
     </div>
   </div>
 </header>
 
-<main>
-  <section id="work">
-    <div class="wrap">
-      <div class="head">
-        <h2>الأعمال</h2>
-        <div class="filters" id="filters"></div>
-      </div>
-      <div class="grid" id="grid"></div>
-    </div>
-  </section>
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
-  <section>
-    <div class="wrap">
-      <div class="head"><h2>الخدمات</h2></div>
-      <div class="services">
-        <div class="svc"><b>إعلانات تجارية</b><span>إعلانات للسوشيال ميديا والتلفزيون والراديو</span></div>
-        <div class="svc"><b>وثائقيات</b><span>سرد هادئ وواضح للأفلام والتقارير الوثائقية</span></div>
-        <div class="svc"><b>رد آلي IVR</b><span>رسائل ترحيب وقوائم هاتفية للشركات</span></div>
-        <div class="svc"><b>إلقاء شعري</b><span>قصائد ونصوص أدبية بإحساس وإلقاء متقن</span></div>
-      </div>
+<section id="featured">
+  <div class="wrap featured">
+    <div class="reveal">
+      <div class="eyebrow">عمل مميّز</div>
+      <h2>حين يصبح <em>الصوت</em> هو الصورة</h2>
+      <p>في التعليق الوثائقي، الصوت هو من يقود المشاهد عبر المشهد. هنا ترافق ألما لحظات من الحياة البرّية بسردٍ هادئ ومشوّق.</p>
+      <div class="cta"><button class="btn ghost" data-play="documentary">شاهد الآن</button></div>
     </div>
-  </section>
+    <div class="fcard reveal" data-play="documentary">
+      <img src="documentary.jpg" alt="وثائقي حياة برّية" loading="lazy">
+      <button class="playbtn" aria-label="تشغيل"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+    </div>
+  </div>
+</section>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2>لنعمل معاً</h2>
-      <p>للحجز والاستفسار، راسلني على إنستغرام</p>
+<section id="work" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><div class="eyebrow">معرض الأعمال</div><h2>استمع <em>بنفسك</em></h2></div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="tones" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="reveal" style="max-width:640px">
+      <div class="eyebrow">ألوان صوتي</div>
+      <h2>صوت واحد، <em>بأكثر من روح</em></h2>
+      <p style="color:var(--muted);font-size:17px;margin-top:10px">اختر الطابع الذي يناسب مشروعك، واضغط لتسمع مثالاً عليه.</p>
+    </div>
+    <div class="tones" id="toneList"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="about-img reveal"><img src="about.jpg" alt="ألما أثناء التسجيل" loading="lazy"></div>
+    <div class="reveal">
+      <div class="eyebrow">عنّي</div>
+      <h2>أنا <em>ألما</em></h2>
+      <p class="quote">الكلمة تُكتب مرة، لكنها تعيش حين تُقال بالإحساس الصحيح.</p>
+      <p>معلّقة صوتية عربية، أؤدي النصوص بأساليب متنوّعة: من حماس الإعلان، إلى هدوء السرد الوثائقي، إلى وضوح رسائل الرد الآلي، وجمال الإلقاء الشعري. أشارك أعمالي وتجاربي الصوتية على إنستغرام، حيث يتابع صوتي آلاف الأشخاص كل شهر.</p>
+      <div class="pills"><span>اللغة العربية</span><span>الفصحى</span><span>الإعلانات</span><span>السرد الوثائقي</span><span>IVR</span><span>الشعر والأدب</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal"><div class="eyebrow">الخدمات</div><h2>كيف يمكن لصوتي <em>أن يخدمك؟</em></h2></div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section id="process" style="background:var(--bg2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center"><div class="eyebrow">طريقة العمل</div><h2>من النص إلى <em>الصوت</em></h2></div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">١</div><b>أرسل النص</b><span>شاركني النص وفكرة المشروع</span></div>
+      <div class="step reveal"><div class="num">٢</div><b>نحدد الطابع</b><span>نتفق على النبرة والأسلوب المناسب</span></div>
+      <div class="step reveal"><div class="num">٣</div><b>التسجيل</b><span>أداء صوتي بإحساس واهتمام بالتفاصيل</span></div>
+      <div class="step reveal"><div class="num">٤</div><b>الاستلام</b><span>تستلم الملف الصوتي جاهزاً لمشروعك</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div class="eyebrow" style="justify-content:center">لنعمل معاً</div>
+      <h2>عندك نص؟<br><em>خلّيه يتكلّم</em></h2>
+      <p>للحجز والاستفسار، راسلني مباشرة على إنستغرام وسأرد عليك بأقرب وقت.</p>
       <a class="btn primary" href="https://ig.me/m/alma.halaby.vo" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-        أرسل رسالة
-      </a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>أرسل رسالة على إنستغرام</a>
+      <div><a class="handle" href="https://www.instagram.com/alma.halaby.vo/" target="_blank" rel="noopener"><img src="hero.jpg" alt="">@alma.halaby.vo</a></div>
+      <div class="big-wave" id="bigWave"></div>
     </div>
-  </section>
-</main>
+  </div>
+</section>
 
-<footer>© <span id="y"></span> ألما · Alma Halaby Voice Over</footer>
+<footer><div class="wrap"><span class="logo">ألما</span><span>© <span id="y"></span> Alma Halaby · Voice Over</span><a href="https://www.instagram.com/alma.halaby.vo/" target="_blank" rel="noopener">Instagram ↗</a></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <button class="x" id="close" aria-label="إغلاق">×</button>
+  <video id="player" controls playsinline></video>
+  <div class="cap" id="cap"></div>
+</div>
 
 <script>
-  // ── To add a video: put the .mp4 and a .jpg cover in /media and add a line here ──
-  const WORKS = [
-    { file:"documentary", cat:"doc",    title:"وثائقي حياة برّية",   desc:"تعليق وثائقي", wide:true },
-    { file:"ad1",         cat:"ads",    title:"إعلان معجون أسنان", desc:"عيّنة إعلانية — أداء صوتي" },
-    { file:"ad2",         cat:"ads",    title:"إعلان منتجات أطفال", desc:"عيّنة إعلانية — أداء صوتي" },
-    { file:"ivr",         cat:"ivr",    title:"رد آلي IVR",          desc:"رسائل هاتفية للشركات" },
-    { file:"poetry",      cat:"poetry", title:"إلقاء شعري",          desc:"قصيدة بصوت ألما" },
-  ];
-  const CATS = { all:"الكل", ads:"إعلانات تجارية", doc:"وثائقيات", ivr:"IVR", poetry:"إلقاء شعري" };
+// ── To add a video: upload name.mp4 + name.jpg (cover) and add one line here ──
+const WORKS = [
+  { file:"ad1",         cat:"ads",    title:"إعلان معجون أسنان" },
+  { file:"ivr",         cat:"ivr",    title:"رد آلي IVR" },
+  { file:"ad2",         cat:"ads",    title:"إعلان منتجات العناية بالأطفال" },
+  { file:"poetry",      cat:"poetry", title:"«إني أطيل حديثنا» — للشاعر علي العامري" },
+  { file:"documentary", cat:"doc",    title:"وثائقي حياة برّية", featured:true },
+];
+const CATS = { all:"الكل", ads:"إعلانات تجارية", doc:"وثائقيات", ivr:"رد آلي IVR", poetry:"إلقاء شعري" };
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
 
-  const grid = document.getElementById("grid");
-  const playIcon = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
+const grid = document.getElementById("grid");
+WORKS.filter(w=>!w.featured).forEach(w=>{
+  const c=document.createElement("article");
+  c.className="card"; c.dataset.cat=w.cat; c.dataset.play=w.file;
+  c.innerHTML=`<img src="${w.file}.jpg" alt="${w.title}" loading="lazy"><button class="playbtn" aria-label="تشغيل ${w.title}">${PLAY}</button>`;
+  grid.appendChild(c);
+});
 
-  WORKS.forEach(w => {
-    const el = document.createElement("article");
-    el.className = "card" + (w.wide ? " wide" : "");
-    el.dataset.cat = w.cat;
-    el.innerHTML = `
-      <div class="media">
-        <img src="${w.file}.jpg" alt="${w.title}" loading="lazy">
-        <button class="play" aria-label="تشغيل ${w.title}"><span>${playIcon}</span></button>
-      </div>
-      <div class="meta"><div class="tag">${CATS[w.cat]}</div><h3>${w.title}</h3><p>${w.desc}</p></div>`;
-    el.querySelector(".play").addEventListener("click", () => play(el, w));
-    grid.appendChild(el);
-  });
+const filters=document.getElementById("filters");
+["all",...new Set(WORKS.map(w=>w.cat))].forEach((c,i)=>{
+  const b=document.createElement("button"); b.textContent=CATS[c]; b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{
+    filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    document.querySelectorAll(".card").forEach(k=>k.classList.toggle("hidden",c!=="all"&&k.dataset.cat!==c));
+    if(c==="doc") document.getElementById("featured").scrollIntoView({behavior:"smooth"});
+  };
+  filters.appendChild(b);
+});
 
-  function play(card, w){
-    document.querySelectorAll(".media video").forEach(v => v.pause());
-    const m = card.querySelector(".media");
-    let v = m.querySelector("video");
-    if(!v){
-      v = document.createElement("video");
-      v.src = `${w.file}.mp4`; v.poster = `${w.file}.jpg`;
-      v.controls = true; v.playsInline = true; v.preload = "auto";
-      m.innerHTML = ""; m.appendChild(v);
-      v.addEventListener("play", () => document.querySelectorAll(".media video").forEach(o => { if(o!==v) o.pause(); }));
-    }
-    v.play();
-  }
+// Modal player
+const modal=document.getElementById("modal"), player=document.getElementById("player"), cap=document.getElementById("cap");
+function openVideo(file){
+  const w=WORKS.find(x=>x.file===file); if(!w) return;
+  player.src=file+".mp4"; player.poster=file+".jpg"; cap.textContent=w.title;
+  modal.classList.add("open"); player.play().catch(()=>{});
+}
+function closeVideo(){ player.pause(); player.removeAttribute("src"); player.load(); modal.classList.remove("open"); }
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-play]"); if(t){ e.preventDefault(); openVideo(t.dataset.play);} });
+document.getElementById("close").onclick=closeVideo;
+modal.addEventListener("click",e=>{ if(e.target===modal) closeVideo(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeVideo(); });
 
-  const filters = document.getElementById("filters");
-  const used = ["all", ...new Set(WORKS.map(w => w.cat))];
-  used.forEach((c,i) => {
-    const b = document.createElement("button");
-    b.textContent = CATS[c]; b.setAttribute("aria-pressed", i===0);
-    b.onclick = () => {
-      filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b));
-      document.querySelectorAll(".card").forEach(card => card.classList.toggle("hidden", c!=="all" && card.dataset.cat!==c));
-    };
-    filters.appendChild(b);
-  });
+// Tones
+const ICON={
+  heart:'<path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/>',
+  spark:'<path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/>',
+  leaf:'<path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16zM4 20l9-9"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  feather:'<path d="M20 4c-8 0-14 6-14 14v2M6 18c6 0 12-4 14-14M9 15h6"/>'
+};
+const TONES=[
+  {t:"دافئ وحنون", d:"للمنتجات العائلية والرسائل القريبة من القلب", c:"#e8b4a0", i:"heart", f:"ad2"},
+  {t:"واثق ومقنع", d:"للإعلانات التي تحتاج حضوراً وطاقة", c:"#d8b27a", i:"spark", f:"ad1"},
+  {t:"هادئ وسردي", d:"للوثائقيات والقصص التي تُروى بتأنٍ", c:"#b9c7a5", i:"leaf", f:"documentary"},
+  {t:"رسمي وواضح", d:"لأنظمة الرد الآلي ورسائل الشركات", c:"#a9c1d9", i:"phone", f:"ivr"},
+  {t:"شاعري ومعبّر", d:"للقصائد والنصوص الأدبية", c:"#d9a9c6", i:"feather", f:"poetry"},
+];
+const tl=document.getElementById("toneList");
+TONES.forEach(x=>{
+  const b=document.createElement("button"); b.className="tone reveal"; b.dataset.play=x.f; b.style.color=x.c;
+  const bars=[10,20,28,16,24,12].map((h,k)=>`<i style="height:${h}px;animation-delay:${k*.1}s"></i>`).join("");
+  b.innerHTML=`<div class="bars">${bars}</div><div class="dot" style="background:${x.c}"><svg viewBox="0 0 24 24">${ICON[x.i]}</svg></div><b style="color:var(--ink)">${x.t}</b><span>${x.d}</span><div class="listen">اسمع مثالاً ←</div>`;
+  tl.appendChild(b);
+});
 
-  const wave = document.getElementById("wave");
-  for(let i=0;i<28;i++){ const s=document.createElement("i"); s.style.height=(10+Math.abs(Math.sin(i*.7))*24)+"px"; s.style.animationDelay=(i*.06)+"s"; wave.appendChild(s); }
-  document.getElementById("y").textContent = new Date().getFullYear();
+// Services
+const SVC=[
+  ["إعلانات تجارية","إعلانات للسوشيال ميديا والتلفزيون والراديو",'<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14"/>'],
+  ["تعليق وثائقي","سرد هادئ وواضح للأفلام والتقارير الوثائقية",'<rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/>'],
+  ["رد آلي IVR","رسائل ترحيب وقوائم هاتفية للشركات",ICON.phone],
+  ["إلقاء شعري","قصائد ونصوص أدبية بإحساس وإلقاء متقن",ICON.feather],
+  ["دوبلاج","أداء صوتي للشخصيات والمحتوى المدبلج",'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>'],
+  ["تعليق إخباري","قراءة الأخبار والتقارير بأسلوب رصين",'<path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/>'],
+];
+const sg=document.getElementById("svcGrid");
+SVC.forEach((s,i)=>{ const d=document.createElement("div"); d.className="svc reveal";
+  d.innerHTML=`<div class="n">0${i+1}</div><div class="ic"><svg viewBox="0 0 24 24">${s[2]}</svg></div><b>${s[0]}</b><span>${s[1]}</span>`; sg.appendChild(d); });
+
+// Marquee
+const words=["إعلانات تجارية","تعليق وثائقي","رد آلي IVR","إلقاء شعري","دوبلاج","تعليق إخباري","صوت عربي دافئ"];
+const tr=document.getElementById("track"); const html=words.map(w=>`<span>${w}</span>`).join(""); tr.innerHTML=html+html;
+
+// Waves
+function wave(el,n,min,max,anim){ for(let i=0;i<n;i++){ const s=document.createElement("i"); s.style.height=(min+Math.abs(Math.sin(i*.55)*Math.cos(i*.21))*(max-min))+"px"; if(anim) s.style.animationDelay=(i*.05)+"s"; el.appendChild(s);} }
+wave(document.getElementById("heroWave"),40,8,44,true);
+wave(document.getElementById("bigWave"),70,10,120,false);
+
+// Nav + reveal
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>30),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+document.getElementById("y").textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
