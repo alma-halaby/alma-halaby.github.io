@@ -128,7 +128,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
 .card{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;cursor:pointer;background:var(--bg2);transition:transform .4s}
-.card:nth-child(even){transform:translateY(34px)}
+@media (min-width:1001px){.card:nth-child(4n+2),.card:nth-child(4n+4){transform:translateY(34px)}}
 .card.hidden{display:none}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .card:hover img{transform:scale(1.05)}
@@ -136,7 +136,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .card:hover .playbtn{opacity:1;transform:scale(1)}
 .card .playbtn svg{width:18px;height:18px}
 @media (hover:none){.card .playbtn{opacity:1;transform:none}}
-@media (max-width:520px){.card:nth-child(even){transform:translateY(20px)}.card .playbtn{width:44px;height:44px;top:12px;left:12px}}
+@media (max-width:520px){.card .playbtn{width:44px;height:44px;top:12px;left:12px}}
 
 /* Palette */
 .tones{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px}
@@ -281,6 +281,7 @@ footer .logo{font-size:28px}
       <div class="filters" id="filters"></div>
     </div>
     <div class="grid" id="grid"></div>
+    <div style="text-align:center;margin-top:60px"><button class="btn ghost" id="more">عرض كل الأعمال ↓</button></div>
   </div>
 </section>
 
@@ -353,13 +354,31 @@ footer .logo{font-size:28px}
 <script>
 // ── To add a video: upload name.mp4 + name.jpg (cover) and add one line here ──
 const WORKS = [
-  { file:"ad1",         cat:"ads",    title:"إعلان معجون أسنان" },
-  { file:"ivr",         cat:"ivr",    title:"رد آلي IVR" },
-  { file:"ad2",         cat:"ads",    title:"إعلان منتجات العناية بالأطفال" },
-  { file:"poetry",      cat:"poetry", title:"«إني أطيل حديثنا» — للشاعر علي العامري" },
-  { file:"documentary", cat:"doc",    title:"وثائقي حياة برّية", featured:true },
+  { file:"ad1",   cat:"ads",    title:"إعلان معجون أسنان" },
+  { file:"ivr",   cat:"ivr",    title:"رد آلي IVR" },
+  { file:"poetry",cat:"poetry", title:"«إني أطيل حديثنا» — للشاعر علي العامري" },
+  { file:"news1", cat:"news",   title:"تحدّي المُلقّن — نشرة الصناعة" },
+  { file:"dub1",  cat:"dub",    title:"دوبلاج — فتاة الريف" },
+  { file:"ad2",   cat:"ads",    title:"إعلان منتجات العناية بالأطفال" },
+  { file:"doc2",  cat:"doc",    title:"وثائقي — عيون الغابة" },
+  { file:"dub2",  cat:"dub",    title:"دوبلاج — طفلة شقيّة" },
+  { file:"ad3",   cat:"ads",    title:"إعلان قهوة عربية" },
+  { file:"news2", cat:"news",   title:"تحدّي المُلقّن — خبر دولي طويل" },
+  { file:"dub3",  cat:"dub",    title:"دوبلاج — الفتاة الحالمة" },
+  { file:"ad4",   cat:"ads",    title:"إعلان شوكولاتة للأطفال" },
+  { file:"dub4",  cat:"dub",    title:"دوبلاج — رحلة صيفية" },
+  { file:"news3", cat:"news",   title:"تحدّي المُلقّن — مؤتمر بغداد" },
+  { file:"ad5",   cat:"ads",    title:"إعلان قهوة إسبريسو" },
+  { file:"dub5",  cat:"dub",    title:"دوبلاج — دموع صغيرة" },
+  { file:"dub6",  cat:"dub",    title:"دوبلاج — مشهد درامي" },
+  { file:"dub7",  cat:"dub",    title:"دوبلاج — صباح في المزرعة" },
+  { file:"dub8",  cat:"dub",    title:"دوبلاج — تحقيق غامض" },
+  { file:"dub9",  cat:"dub",    title:"دوبلاج — الأميرة الصغيرة" },
+  { file:"documentary", cat:"doc", title:"وثائقي حياة برّية", featured:true },
 ];
-const CATS = { all:"الكل", ads:"إعلانات تجارية", doc:"وثائقيات", ivr:"رد آلي IVR", poetry:"إلقاء شعري" };
+const CATS = { all:"الكل", ads:"إعلانات", dub:"دوبلاج", news:"أخبار", doc:"وثائقيات", ivr:"رد آلي IVR", poetry:"إلقاء شعري" };
+const ORDER = ["all","ads","dub","news","doc","ivr","poetry"];
+const LIMIT = 12; let expanded=false, current="all";
 const PLAY = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
 
 const grid = document.getElementById("grid");
@@ -371,15 +390,24 @@ WORKS.filter(w=>!w.featured).forEach(w=>{
 });
 
 const filters=document.getElementById("filters");
-["all",...new Set(WORKS.map(w=>w.cat))].forEach((c,i)=>{
-  const b=document.createElement("button"); b.textContent=CATS[c]; b.setAttribute("aria-pressed",i===0);
-  b.onclick=()=>{
-    filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-    document.querySelectorAll(".card").forEach(k=>k.classList.toggle("hidden",c!=="all"&&k.dataset.cat!==c));
-    if(c==="doc") document.getElementById("featured").scrollIntoView({behavior:"smooth"});
-  };
+const counts={}; const GW=WORKS.filter(w=>!w.featured); GW.forEach(w=>counts[w.cat]=(counts[w.cat]||0)+1); counts.all=GW.length;
+function apply(){
+  let shown=0;
+  document.querySelectorAll(".card").forEach(k=>{
+    const match=current==="all"||k.dataset.cat===current;
+    const hide=!match||(!expanded&&current==="all"&&shown>=LIMIT);
+    k.classList.toggle("hidden",hide); if(match&&!hide) shown++;
+  });
+  const more=document.getElementById("more");
+  more.style.display=(current==="all"&&!expanded&&document.querySelectorAll(".card").length>LIMIT)?"":"none";
+}
+ORDER.filter(c=>counts[c]).forEach((c,i)=>{
+  const b=document.createElement("button"); b.innerHTML=`${CATS[c]} <small style="opacity:.6">${counts[c]}</small>`; b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{ current=c; filters.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b)); apply(); };
   filters.appendChild(b);
 });
+document.getElementById("more").onclick=()=>{expanded=true;apply();};
+apply();
 
 // Modal player
 const modal=document.getElementById("modal"), player=document.getElementById("player"), cap=document.getElementById("cap");
