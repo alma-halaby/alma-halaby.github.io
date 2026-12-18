@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ألما | معلّقة صوتية — Alma Halaby Voice Over</title>
 <meta name="description" content="ألما حلبي — معلّقة صوتية: إعلانات تجارية، وثائقيات، رد آلي IVR، وإلقاء شعري.">
 <meta property="og:title" content="ألما | معلّقة صوتية">
@@ -42,9 +42,12 @@ section{padding:96px 0;position:relative}
 .btn.ghost:hover{border-color:var(--rose);color:var(--rose)}
 
 /* Nav */
-nav{position:fixed;top:0;inset-inline:0;z-index:50;transition:.3s}
-nav.scrolled{background:rgba(18,12,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+nav{position:fixed;top:0;left:0;right:0;margin:0;z-index:50;transition:background .3s,box-shadow .3s;padding-top:env(safe-area-inset-top)}
+nav.scrolled{background:rgba(18,12,13,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+nav.scrolled .wrap{height:60px}
+nav.scrolled .logo{font-size:28px}
+@media (max-width:560px){nav .wrap{height:62px}nav.scrolled .wrap{height:54px}nav .btn{padding:7px 14px!important;font-size:13px!important}}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;transition:height .3s}
 .logo{font-family:"Aref Ruqaa",serif;font-size:34px;color:var(--rose);line-height:1}
 .links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
 .links a:hover{color:var(--ink)}
