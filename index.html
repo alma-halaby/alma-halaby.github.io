@@ -61,10 +61,23 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .hero h1 .accent svg{position:absolute;right:0;bottom:-6px;width:100%;height:20px}
 .hero p.lead{color:var(--muted);font-size:clamp(17px,2vw,20px);max-width:540px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px;padding-top:28px;border-top:1px solid var(--line)}
-.stat b{display:block;font-size:34px;font-weight:800;color:var(--ink);line-height:1.1;font-family:"Tajawal"}
-.stat b span{color:var(--rose)}
-.stat small{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.stat{position:relative;padding:20px 18px 18px;border-radius:20px;background:linear-gradient(160deg,rgba(232,180,160,.10),rgba(122,34,52,.12));border:1px solid rgba(232,180,160,.18);overflow:hidden;backdrop-filter:blur(6px)}
+.stat::after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;left:-30px;top:-30px;background:radial-gradient(circle,rgba(232,180,160,.22),transparent 70%)}
+.stat .si{width:38px;height:38px;border-radius:12px;background:rgba(232,180,160,.15);display:grid;place-items:center;margin-bottom:12px}
+.stat .si svg{width:20px;height:20px;stroke:var(--rose);fill:none;stroke-width:2}
+.stat b{display:flex;align-items:baseline;justify-content:flex-end;gap:2px;font-size:clamp(28px,3vw,36px);font-weight:800;color:var(--ink);line-height:1;font-family:"Tajawal";direction:ltr;font-variant-numeric:tabular-nums}
+.stat b span{color:var(--rose);font-size:.62em}
+.stat b em{font-style:normal}
+.stat small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:8px}
+@media (max-width:560px){
+  .stats{gap:8px;margin-top:30px}
+  .stat{padding:14px 10px 12px;border-radius:16px;text-align:center}
+  .stat .si{width:32px;height:32px;margin:0 auto 8px;border-radius:10px}
+  .stat .si svg{width:17px;height:17px}
+  .stat b{justify-content:center;font-size:24px}
+  .stat small{font-size:11.5px;margin-top:6px}
+}
 
 .portrait{position:relative;justify-self:center;width:min(390px,82vw)}
 .arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 30px 30px;overflow:hidden;border:1px solid rgba(232,180,160,.35);box-shadow:0 40px 90px rgba(0,0,0,.55)}
@@ -224,9 +237,9 @@ footer .logo{font-size:28px}
       </div>
       <div class="wave" id="heroWave" aria-hidden="true"></div>
       <div class="stats">
-        <div class="stat"><b dir="ltr">158K<span>+</span></b><small>مشاهدة على إنستغرام خلال شهر</small></div>
-        <div class="stat"><b dir="ltr">95K<span>+</span></b><small>حساب وصلهم صوتها</small></div>
-        <div class="stat"><b>4</b><small>ألوان أداء مختلفة</small></div>
+        <div class="stat"><div class="si"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><b><em class="cnt" data-to="158">0</em>K<span>+</span></b><small>مشاهدة إنستغرام في شهر</small></div>
+        <div class="stat"><div class="si"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg></div><b><em class="cnt" data-to="95">0</em>K<span>+</span></b><small>حساب وصلهم صوتها</small></div>
+        <div class="stat"><div class="si"><svg viewBox="0 0 24 24"><path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 10v4"/></svg></div><b><em class="cnt" data-to="5">0</em></b><small>ألوان أداء مختلفة</small></div>
       </div>
     </div>
     <div class="portrait reveal">
@@ -430,6 +443,8 @@ addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>30),{passi
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 document.getElementById("y").textContent=new Date().getFullYear();
+// count-up
+document.querySelectorAll(".cnt").forEach(el=>{const to=+el.dataset.to;let t0=null;const run=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(run)};setTimeout(()=>requestAnimationFrame(run),400)});
 </script>
 </body>
 </html>
