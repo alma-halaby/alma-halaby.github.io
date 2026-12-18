@@ -67,12 +67,12 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:7
 .stat small{color:var(--muted);font-size:14px}
 
 .portrait{position:relative;justify-self:center;width:min(390px,82vw)}
-.arch{position:relative;aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:1px solid rgba(232,180,160,.35);box-shadow:0 40px 90px rgba(0,0,0,.55)}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(1.05) contrast(1.03)}
-.arch::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 8px rgba(18,12,13,.35)}
-.arch-outline{position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(232,180,160,.4);pointer-events:none;animation:spin 60s linear infinite}
-.arch-outline.o2{inset:-48px;border:1px solid rgba(232,180,160,.12);animation:none}
-.badge{position:absolute;width:132px;height:132px;left:-40px;top:6%;border-radius:50%;background:var(--wine);display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 30px 30px;overflow:hidden;border:1px solid rgba(232,180,160,.35);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(1.05) contrast(1.03)}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(18,12,13,.55))}
+.arch-outline{position:absolute;inset:-18px;border-radius:999px 999px 40px 40px;border:1px dashed rgba(232,180,160,.4);pointer-events:none}
+.arch-outline.o2{inset:-42px;border:1px solid rgba(232,180,160,.12);border-radius:999px 999px 54px 54px}
+.badge{position:absolute;width:132px;height:132px;left:-52px;top:30%;border-radius:50%;background:var(--wine);display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
 .badge svg.mic{width:38px;height:38px;fill:none;stroke:var(--rose);stroke-width:1.8}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -314,7 +314,7 @@ footer .logo{font-size:28px}
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="cta-box reveal">
-      <div class="cta-avatar"><img src="pfp.jpg" alt="ألما"><i></i></div>
+      <div class="cta-avatar"><img src="avatar.jpg" alt="ألما"><i></i></div>
       <div class="eyebrow" style="justify-content:center">لنعمل معاً</div>
       <h2>عندك نص؟<br><em>خلّيه يتكلّم</em></h2>
       <p>للحجز والاستفسار، راسلني مباشرة على إنستغرام وسأرد عليك بأقرب وقت.</p>
