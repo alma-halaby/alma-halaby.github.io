@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ألما | معلّقة صوتية — Alma Halaby Voice Over</title>
+<meta name="description" content="ألما حلبي — معلّقة صوتية: إعلانات تجارية، وثائقيات، رد آلي IVR، وإلقاء شعري.">
+<meta property="og:title" content="ألما | معلّقة صوتية">
+<meta property="og:description" content="إعلانات · وثائقيات · IVR · إلقاء شعري">
+<meta property="og:image" content="poetry.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#14100e; --bg2:#1d1714; --ink:#f4ece4; --muted:#b5a79b;
+    --rose:#e7a99a; --gold:#d9b47a; --line:rgba(244,236,228,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* Hero */
+  header{position:relative;overflow:hidden;padding:56px 0 64px;border-bottom:1px solid var(--line)}
+  header::before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;border-radius:50%;
+    background:radial-gradient(circle,rgba(231,169,154,.22),transparent 65%);pointer-events:none}
+  nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px;position:relative}
+  .logo{font-family:"Amiri",serif;font-size:26px;color:var(--rose)}
+  .ig-small{font-size:14px;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:99px;transition:.2s}
+  .ig-small:hover{color:var(--ink);border-color:var(--rose)}
+  .hero{position:relative;display:grid;gap:18px;max-width:720px}
+  .eyebrow{color:var(--gold);letter-spacing:.04em;font-weight:500;font-size:15px}
+  h1{font-family:"Amiri",serif;font-size:clamp(44px,8vw,84px);line-height:1.15}
+  h1 span{color:var(--rose)}
+  .lead{color:var(--muted);font-size:clamp(17px,2.2vw,20px);max-width:560px}
+  .wave{display:flex;gap:4px;align-items:center;height:34px;margin:6px 0 4px}
+  .wave i{display:block;width:4px;border-radius:4px;background:linear-gradient(var(--rose),var(--gold));animation:w 1.3s ease-in-out infinite}
+  @keyframes w{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+  @media (prefers-reduced-motion:reduce){.wave i{animation:none}}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:99px;font-weight:700;font-size:16px;transition:.2s}
+  .btn.primary{background:var(--rose);color:#1a1210}
+  .btn.primary:hover{background:#f0bcae}
+  .btn.ghost{border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--gold)}
+  .btn svg{width:18px;height:18px}
+
+  /* Work */
+  section{padding:64px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+  h2{font-family:"Amiri",serif;font-size:clamp(32px,4.5vw,44px)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{font:inherit;font-size:15px;color:var(--muted);background:transparent;border:1px solid var(--line);padding:7px 16px;border-radius:99px;cursor:pointer;transition:.2s}
+  .filters button:hover{color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;align-items:start}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(231,169,154,.4)}
+  .card.wide{grid-column:1/-1}
+  .media{position:relative;aspect-ratio:9/16;background:#000;cursor:pointer}
+  .card.wide .media{aspect-ratio:16/9}
+  .media video,.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .media video{object-fit:contain;background:#000}
+  .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));border:0;cursor:pointer}
+  .play span{width:64px;height:64px;border-radius:50%;background:rgba(244,236,228,.92);display:grid;place-items:center;transition:.2s;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+  .play:hover span{transform:scale(1.08);background:var(--rose)}
+  .play svg{width:22px;height:22px;margin-right:-3px;fill:#1a1210}
+  .meta{padding:14px 16px 16px}
+  .tag{font-size:13px;color:var(--gold);font-weight:500}
+  .meta h3{font-size:18px;font-weight:700;margin-top:2px}
+  .meta p{font-size:14px;color:var(--muted)}
+  .hidden{display:none}
+
+  /* Services */
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .svc{border:1px solid var(--line);border-radius:16px;padding:22px}
+  .svc b{display:block;font-size:19px;margin-bottom:4px}
+  .svc span{color:var(--muted);font-size:15px}
+
+  /* Contact */
+  .contact{text-align:center;border-top:1px solid var(--line)}
+  .contact h2{margin-bottom:10px}
+  .contact p{color:var(--muted);margin-bottom:26px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 40px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">ألما</div>
+      <a class="ig-small" href="https://www.instagram.com/alma.halaby.vo/" target="_blank" rel="noopener">@alma.halaby.vo</a>
+    </nav>
+    <div class="hero">
+      <div class="eyebrow">معلّقة صوتية · Voice Over Artist</div>
+      <h1>صوتٌ يحكي <span>قصّتك</span></h1>
+      <div class="wave" aria-hidden="true" id="wave"></div>
+      <p class="lead">تعليق صوتي باللغة العربية للإعلانات التجارية، الأفلام الوثائقية، أنظمة الرد الآلي، والإلقاء الشعري — بأداء دافئ يصل إلى القلب.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">استمع إلى أعمالي</a>
+        <a class="btn ghost" href="https://www.instagram.com/alma.halaby.vo/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          إنستغرام
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>الأعمال</h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><h2>الخدمات</h2></div>
+      <div class="services">
+        <div class="svc"><b>إعلانات تجارية</b><span>إعلانات للسوشيال ميديا والتلفزيون والراديو</span></div>
+        <div class="svc"><b>وثائقيات</b><span>سرد هادئ وواضح للأفلام والتقارير الوثائقية</span></div>
+        <div class="svc"><b>رد آلي IVR</b><span>رسائل ترحيب وقوائم هاتفية للشركات</span></div>
+        <div class="svc"><b>إلقاء شعري</b><span>قصائد ونصوص أدبية بإحساس وإلقاء متقن</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>لنعمل معاً</h2>
+      <p>للحجز والاستفسار، راسلني على إنستغرام</p>
+      <a class="btn primary" href="https://ig.me/m/alma.halaby.vo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        أرسل رسالة
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="y"></span> ألما · Alma Halaby Voice Over</footer>
+
+<script>
+  // ── To add a video: put the .mp4 and a .jpg cover in /media and add a line here ──
+  const WORKS = [
+    { file:"documentary", cat:"doc",    title:"وثائقي حياة برّية",   desc:"تعليق وثائقي", wide:true },
+    { file:"ad1",         cat:"ads",    title:"إعلان معجون أسنان", desc:"عيّنة إعلانية — أداء صوتي" },
+    { file:"ad2",         cat:"ads",    title:"إعلان منتجات أطفال", desc:"عيّنة إعلانية — أداء صوتي" },
+    { file:"ivr",         cat:"ivr",    title:"رد آلي IVR",          desc:"رسائل هاتفية للشركات" },
+    { file:"poetry",      cat:"poetry", title:"إلقاء شعري",          desc:"قصيدة بصوت ألما" },
+  ];
+  const CATS = { all:"الكل", ads:"إعلانات تجارية", doc:"وثائقيات", ivr:"IVR", poetry:"إلقاء شعري" };
+
+  const grid = document.getElementById("grid");
+  const playIcon = '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
+
+  WORKS.forEach(w => {
+    const el = document.createElement("article");
+    el.className = "card" + (w.wide ? " wide" : "");
+    el.dataset.cat = w.cat;
+    el.innerHTML = `
+      <div class="media">
+        <img src="${w.file}.jpg" alt="${w.title}" loading="lazy">
+        <button class="play" aria-label="تشغيل ${w.title}"><span>${playIcon}</span></button>
+      </div>
+      <div class="meta"><div class="tag">${CATS[w.cat]}</div><h3>${w.title}</h3><p>${w.desc}</p></div>`;
+    el.querySelector(".play").addEventListener("click", () => play(el, w));
+    grid.appendChild(el);
+  });
+
+  function play(card, w){
+    document.querySelectorAll(".media video").forEach(v => v.pause());
+    const m = card.querySelector(".media");
+    let v = m.querySelector("video");
+    if(!v){
+      v = document.createElement("video");
+      v.src = `${w.file}.mp4`; v.poster = `${w.file}.jpg`;
+      v.controls = true; v.playsInline = true; v.preload = "auto";
+      m.innerHTML = ""; m.appendChild(v);
+      v.addEventListener("play", () => document.querySelectorAll(".media video").forEach(o => { if(o!==v) o.pause(); }));
+    }
+    v.play();
+  }
+
+  const filters = document.getElementById("filters");
+  const used = ["all", ...new Set(WORKS.map(w => w.cat))];
+  used.forEach((c,i) => {
+    const b = document.createElement("button");
+    b.textContent = CATS[c]; b.setAttribute("aria-pressed", i===0);
+    b.onclick = () => {
+      filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b));
+      document.querySelectorAll(".card").forEach(card => card.classList.toggle("hidden", c!=="all" && card.dataset.cat!==c));
+    };
+    filters.appendChild(b);
+  });
+
+  const wave = document.getElementById("wave");
+  for(let i=0;i<28;i++){ const s=document.createElement("i"); s.style.height=(10+Math.abs(Math.sin(i*.7))*24)+"px"; s.style.animationDelay=(i*.06)+"s"; wave.appendChild(s); }
+  document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
